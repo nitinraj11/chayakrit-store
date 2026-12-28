@@ -3,7 +3,7 @@ CHAYAKRIT WEBSITE — BEGINNER GUIDE
 
 इस ZIP में क्या है?
 - index.html, style.css, app.js : आपकी वेबसाइट का design और customer features
-- api/ : Razorpay payment शुरू और verify करने वाली सुरक्षित server files
+- api/ : Razorpay payment शुरू और verify करने वाली सुरक्षित server files (इसे GitHub में जरूर upload करें)
 - config.js : Supabase और Razorpay की public website settings
 - supabase-schema.sql : orders table बनाने की SQL file
 
@@ -23,7 +23,7 @@ PART B — SUPABASE DATABASE और EMAIL LOGIN
 1. https://supabase.com पर जाएँ, account बनाएँ और New project बनाएँ।
 2. Project बनने के बाद Project Settings > API खोलें। Project URL और anon/public key कॉपी करें।
 3. GitHub repository में config.js खोलें, pencil/Edit दबाएँ और SUPABASE_URL तथा SUPABASE_ANON_KEY की जगह अपनी values डालें। Save/Commit करें।
-4. Supabase में SQL Editor > New query खोलें। supabase-schema.sql की पूरी सामग्री paste करके Run करें।
+4. Supabase में SQL Editor > New query खोलें। supabase-schema.sql की पूरी सामग्री paste करके Run करें। इससे orders और newsletter_subscribers दोनों tables बनेंगे।
 5. Supabase में Authentication > URL Configuration खोलें। Site URL में आपकी Vercel website URL डालें।
 6. Authentication > Providers > Email में Email provider enabled रखें। Email OTP / confirmation settings की जाँच करें। यदि OTP की जगह magic link email आए तो Email template में {{ .Token }} इस्तेमाल करके OTP template सेट करें।
 
@@ -59,3 +59,17 @@ app.js खोलें। शुरुआत में const PRODUCTS = [...] �
 
 SECURITY NOTE
 Razorpay secret key केवल Vercel Environment Variables में रखें। Supabase anon key browser में होना सामान्य है; database access RLS policies से सुरक्षित है। service_role key केवल Vercel Environment Variables में रखें।
+
+PART E — ADMIN DASHBOARD (NEW)
+1. Supabase में Authentication > Users खोलें। Add user / Invite user से nihalupadhyay0004@gmail.com को invite करें। उस ईमेल के inbox से invitation accept करके password set करें। यही आपका Admin account होगा।
+2. Supabase SQL Editor में ऊपर दिया गया पूरा नया supabase-schema.sql Run करें। यह products table, product-images storage bucket और admin-only policies बनाएगा।
+3. Vercel पर deploy होने के बाद https://YOUR-SITE-URL/admin.html खोलें। अपने admin email और password से sign in करें।
+4. Add a product में नाम, price, category, Handmade/Artificial, stock, description और photo भरकर Save product करें। फोटो अधिकतम 6 MB की JPG/PNG/WebP होनी चाहिए।
+5. Products सूची से Edit या Delete करें। Orders tab से order status बदलें।
+6. Admin dashboard में केवल nihalupadhyay0004@gmail.com को अनुमति है। Customer account को admin access नहीं मिलेगा।
+
+IMPORTANT NOTES
+- Customer storefront Supabase products table से active products पढ़ता है। अगर database में कोई product नहीं है तो starter sample catalogue दिखेगा।
+- Admin invite के बाद Supabase में email confirmation / SMTP configuration सही होनी चाहिए। OTP delivery के लिए Supabase Auth email settings और SMTP configure करें; default provider की sending limits हो सकती हैं।
+- Admin dashboard products, image upload और orders status management देता है। Newsletter subscriber viewing, shipping courier integration, GST invoices और stock deduction on successful payment अभी शामिल नहीं हैं।
+- Razorpay payment live करने से पहले test mode में end-to-end testing करें। Secret keys केवल Vercel Environment Variables में रखें।
