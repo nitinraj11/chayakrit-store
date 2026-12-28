@@ -1,0 +1,9 @@
+{
+  "name": "chayakrit-handmade-jewellery-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vercel dev" },
+  "dependencies": { "@vercel/node": "^5.1.14" },
+  "devDependencies": { "vercel": "^41.7.0" }
+}
